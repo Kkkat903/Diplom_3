@@ -5,7 +5,7 @@ from pages.base_page import BasePage as b
 from pages.main_page import MainPage as m
 from pages.feed_page import FeedPage as f
 from pages.login_page import LoginPage as l
-import time
+
 
 @pytest.fixture(params=["chrome", "firefox"])
 def driver(request):
@@ -17,7 +17,6 @@ def driver(request):
     driver = browser[request.param]()
     driver.maximize_window()
     driver.get(u.BASE_URL)
-    time.sleep(2)
 
     yield driver
 

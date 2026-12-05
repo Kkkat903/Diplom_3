@@ -21,6 +21,7 @@ class MainPage(BasePage):
     @allure.step("Закрыть окно ингредиента")
     def close_ingredient_modal(self):
         self.click_element_with_wait(bp.CLOSE_DETAILS_WINDOW_BUTTON)
+        self.wait_modal_closed()
 
     @allure.step("Нажать на Оформить заказ")
     def click_create_order(self):
@@ -28,6 +29,5 @@ class MainPage(BasePage):
 
     @allure.step("Закрыть окно с номером заказа")
     def click_close_model_button(self):
-        button = self.wait_visible(bp.CLOSE_MODAL_BUTTON)
-        self.driver.execute_script("arguments[0].click();", button)
-        self.wait_invisible(bp.CLOSE_MODAL_BUTTON)
+        self.click_element_js(bp.CLOSE_MODAL_BUTTON)
+        self.wait_invisible(bp.MODAL_OVERLAY)

@@ -2,8 +2,7 @@ from selenium.webdriver.support import expected_conditions as e
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.action_chains import ActionChains
 import allure
-import time
-
+from selenium.webdriver.common.by import By
 
 class BasePage:
     def __init__(self,driver):
@@ -20,22 +19,17 @@ class BasePage:
 
     @allure.step("Дождаться кликабельности {locator}")
     def wait_clickable(self, locator):
-        return WebDriverWait(self.driver, 10).until(e.element_to_be_clickable(locator))
+        return self.wait.until(e.element_to_be_clickable(locator))
 
     @allure.step("Получение адреса страницы")
     def get_current_url(self):
         return self.driver.current_url
-    
-    @allure.step("Подождать {seconds} секунд")
-    def wait_seconds(self,seconds):
-        time.sleep(seconds)
 
-    @allure.step("Открыть страницу {url} и подождать")
+    @allure.step("Открыть страницу {url}")
     def open_page(self,url):
         self.driver.get(url)
-        self.wait_seconds(2)
 
-    @allure.step("Дождаться видимости {locator}")
+    @allure.step("Дождаться невидимости {locator}")
     def wait_invisible(self,locator):
         return self.wait.until(e.invisibility_of_element_located(locator))
     
@@ -86,3 +80,12 @@ class BasePage:
     @allure.step("Получить текст {locator}")
     def get_text(self,locator):
         return self.wait_visible(locator).text
+
+    @allure.step("Нажать на элемент через JavaScript")
+    def click_element_js(self, locator):
+        element = self.wait_visible(locator)
+        self.driver.execute_script("arguments[0].click();", element)
+
+    @allure.step("Дождаться закрытия модального окна")
+    def wait_modal_closed(self):
+        self.wait.until(e.invisibility_of_element_located((By.CSS_SELECTOR, "div[class*='Modal_modal_overlay']")))
